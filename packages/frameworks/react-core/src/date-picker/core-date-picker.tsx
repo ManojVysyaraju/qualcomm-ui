@@ -13,6 +13,7 @@ import {
   getDayOfMonth,
   getMonthName,
   getYear,
+  splitDatePickerProps,
 } from "@qualcomm-ui/core/date-picker"
 import {
   type PresenceApiProps,
@@ -355,80 +356,4 @@ export function CoreDatePickerTodayTrigger({
   )
 
   return <button {...mergedProps}>{children || "Today"}</button>
-}
-
-function splitDatePickerProps<T extends DatePickerApiProps>(
-  props: T,
-): [DatePickerApiProps, Omit<T, keyof DatePickerApiProps>] {
-  const {
-    closeOnSelect,
-    defaultFocusedDate,
-    defaultOpen,
-    defaultValue,
-    dir,
-    disabled,
-    focusedDate,
-    format,
-    form,
-    id,
-    ids,
-    invalid,
-    locale,
-    loopFocus,
-    max,
-    min,
-    name,
-    onFocusChange,
-    onFocusOutside,
-    onInteractOutside,
-    onOpenChange,
-    onPointerDownOutside,
-    onValueChange,
-    onViewChange,
-    open,
-    placeholder,
-    positioning,
-    readOnly,
-    required,
-    value,
-    view,
-    ...rest
-  } = props
-
-  return [
-    {
-      closeOnSelect,
-      defaultFocusedDate,
-      defaultOpen,
-      defaultValue,
-      dir,
-      disabled,
-      focusedDate,
-      format,
-      form,
-      id,
-      ids,
-      invalid,
-      locale,
-      loopFocus,
-      max,
-      min,
-      name,
-      onFocusChange,
-      onFocusOutside,
-      onInteractOutside,
-      onOpenChange,
-      onPointerDownOutside,
-      onValueChange,
-      onViewChange,
-      open,
-      placeholder,
-      positioning,
-      readOnly,
-      required,
-      value,
-      view,
-    },
-    rest as Omit<T, keyof DatePickerApiProps>,
-  ]
 }

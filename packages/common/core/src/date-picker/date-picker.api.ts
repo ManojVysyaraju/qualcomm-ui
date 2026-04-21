@@ -172,7 +172,7 @@ export function createDatePickerApi(
         "data-selected": booleanDataAttr(selected),
         "data-today": booleanDataAttr(cellState.isToday),
         dir: prop("dir"),
-        id: (domIds.calendarCell as any)(scope, dateId),
+        id: domIds.calendarCell(scope, dateId),
         onClick(event) {
           if (!interactive || cellDisabled) {
             return
