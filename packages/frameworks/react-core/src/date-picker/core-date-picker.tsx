@@ -129,7 +129,26 @@ export function CoreDatePickerTrigger({
     props,
   )
 
-  return <button {...mergedProps}>{children}</button>
+  return (
+    <button {...mergedProps}>
+      {children ?? (
+        <svg
+          fill="none"
+          height="16"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="2"
+          viewBox="0 0 24 24"
+          width="16"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <rect height="18" rx="2" width="18" x="3" y="4" />
+          <path d="M16 2v4M8 2v4M3 10h18" />
+        </svg>
+      )}
+    </button>
+  )
 }
 
 export interface CoreDatePickerClearTriggerProps

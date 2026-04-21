@@ -368,7 +368,7 @@ export interface DatePickerTriggerBindings extends CommonBindings {
   disabled: boolean | undefined
   id: string
   onClick: JSX.MouseEventHandler<HTMLButtonElement>
-  tabIndex: -1
+  tabIndex: 0 | -1
   type: "button"
 }
 

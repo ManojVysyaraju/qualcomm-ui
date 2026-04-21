@@ -502,7 +502,7 @@ export function createDatePickerApi(
           }
           send({type: "TRIGGER.CLICK"})
         },
-        tabIndex: -1,
+        tabIndex: disabled ? -1 : 0,
         type: "button",
       })
     },

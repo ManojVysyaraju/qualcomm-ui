@@ -61,52 +61,42 @@ export function DatePicker({
   size = "md",
   ...props
 }: DatePickerProps): ReactElement {
-  const qdsApi = createQdsDatePickerApi({size}, normalizeProps)
-
   return (
     <CoreDatePickerRoot {...props}>
-      <div {...mergeProps(qdsApi.getRootBindings(), {})}>
-        {label && (
-          <CoreDatePickerLabel {...qdsApi.getLabelBindings()}>
-            {label}
-          </CoreDatePickerLabel>
-        )}
+      {label && <CoreDatePickerLabel>{label}</CoreDatePickerLabel>}
 
-        <div style={{display: "flex", gap: "8px", position: "relative"}}>
-          <CoreDatePickerInput {...qdsApi.getInputBindings()} />
-          <CoreDatePickerTrigger {...qdsApi.getTriggerBindings()}>
-            <Calendar size={16} />
-          </CoreDatePickerTrigger>
-          {clearable && (
-            <CoreDatePickerClearTrigger {...qdsApi.getClearTriggerBindings()}>
-              ×
-            </CoreDatePickerClearTrigger>
-          )}
-        </div>
-
-        {hint && <div style={{fontSize: "12px", marginTop: "4px"}}>{hint}</div>}
-        {errorText && <div style={{color: "red", fontSize: "12px", marginTop: "4px"}}>{errorText}</div>}
-
-        <Portal>
-          <CoreDatePickerPositioner {...qdsApi.getPositionerBindings()}>
-            <CoreDatePickerContent {...qdsApi.getContentBindings()}>
-              <CoreDatePickerControls {...qdsApi.getControlsBindings()}>
-                <CoreDatePickerPrevTrigger>←</CoreDatePickerPrevTrigger>
-                <CoreDatePickerViewTrigger />
-                <CoreDatePickerNextTrigger>→</CoreDatePickerNextTrigger>
-              </CoreDatePickerControls>
-
-              <DatePickerCalendarView />
-
-              <CoreDatePickerTodayTrigger {...qdsApi.getTodayTriggerBindings()}>
-                Today
-              </CoreDatePickerTodayTrigger>
-            </CoreDatePickerContent>
-          </CoreDatePickerPositioner>
-        </Portal>
-
-        {children}
+      <div style={{display: "flex", gap: "8px", alignItems: "center"}}>
+        <CoreDatePickerInput />
+        {clearable && <CoreDatePickerClearTrigger>×</CoreDatePickerClearTrigger>}
+        <CoreDatePickerTrigger>
+          <Calendar size={16} />
+        </CoreDatePickerTrigger>
       </div>
+
+      {hint && <div style={{fontSize: "12px", marginTop: "4px"}}>{hint}</div>}
+      {errorText && (
+        <div style={{color: "red", fontSize: "12px", marginTop: "4px"}}>
+          {errorText}
+        </div>
+      )}
+
+      {children}
+
+      <Portal>
+        <CoreDatePickerPositioner>
+          <CoreDatePickerContent>
+            <CoreDatePickerControls>
+              <CoreDatePickerPrevTrigger>←</CoreDatePickerPrevTrigger>
+              <CoreDatePickerViewTrigger />
+              <CoreDatePickerNextTrigger>→</CoreDatePickerNextTrigger>
+            </CoreDatePickerControls>
+
+            <DatePickerCalendarView />
+
+            <CoreDatePickerTodayTrigger>Today</CoreDatePickerTodayTrigger>
+          </CoreDatePickerContent>
+        </CoreDatePickerPositioner>
+      </Portal>
     </CoreDatePickerRoot>
   )
 }
