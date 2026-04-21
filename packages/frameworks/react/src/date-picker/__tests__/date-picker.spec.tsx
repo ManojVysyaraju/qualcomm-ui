@@ -4,6 +4,8 @@ import {describe, expect, test} from "vitest"
 import {page} from "vitest/browser"
 import {render} from "vitest-browser-react"
 
+import {Portal} from "@qualcomm-ui/react-core/portal"
+
 import {
   DatePicker,
   DatePickerCalendar,
@@ -36,17 +38,19 @@ const tests: MultiComponentTestCase[] = [
           <DatePickerLabel>{demoLabel}</DatePickerLabel>
           <DatePickerInput />
           <DatePickerTrigger />
-          <DatePickerPositioner>
-            <DatePickerContent>
-              <DatePickerControls>
-                <DatePickerPrevTrigger />
-                <DatePickerViewTrigger />
-                <DatePickerNextTrigger />
-              </DatePickerControls>
-              <DatePickerCalendar />
-              <DatePickerTodayTrigger />
-            </DatePickerContent>
-          </DatePickerPositioner>
+          <Portal>
+            <DatePickerPositioner>
+              <DatePickerContent>
+                <DatePickerControls>
+                  <DatePickerPrevTrigger />
+                  <DatePickerViewTrigger />
+                  <DatePickerNextTrigger />
+                </DatePickerControls>
+                <DatePickerCalendar />
+                <DatePickerTodayTrigger />
+              </DatePickerContent>
+            </DatePickerPositioner>
+          </Portal>
         </DatePickerRoot>
       )
     },
@@ -112,17 +116,19 @@ const tests: MultiComponentTestCase[] = [
           <DatePickerLabel>{demoLabel}</DatePickerLabel>
           <DatePickerInput />
           <DatePickerTrigger />
-          <DatePickerPositioner>
-            <DatePickerContent>
-              <DatePickerControls>
-                <DatePickerPrevTrigger />
-                <DatePickerViewTrigger />
-                <DatePickerNextTrigger />
-              </DatePickerControls>
-              <DatePickerCalendar />
-              <DatePickerTodayTrigger />
-            </DatePickerContent>
-          </DatePickerPositioner>
+          <Portal>
+            <DatePickerPositioner>
+              <DatePickerContent>
+                <DatePickerControls>
+                  <DatePickerPrevTrigger />
+                  <DatePickerViewTrigger />
+                  <DatePickerNextTrigger />
+                </DatePickerControls>
+                <DatePickerCalendar />
+                <DatePickerTodayTrigger />
+              </DatePickerContent>
+            </DatePickerPositioner>
+          </Portal>
         </DatePickerRoot>
       )
     },
@@ -386,17 +392,19 @@ const controlledStateTests: MultiComponentTestCase[] = [
               <DatePickerLabel>{demoLabel}</DatePickerLabel>
               <DatePickerInput />
               <DatePickerTrigger />
-              <DatePickerPositioner>
-                <DatePickerContent>
-                  <DatePickerControls>
-                    <DatePickerPrevTrigger />
-                    <DatePickerViewTrigger />
-                    <DatePickerNextTrigger />
-                  </DatePickerControls>
-                  <DatePickerCalendar />
-                  <DatePickerTodayTrigger />
-                </DatePickerContent>
-              </DatePickerPositioner>
+              <Portal>
+                <DatePickerPositioner>
+                  <DatePickerContent>
+                    <DatePickerControls>
+                      <DatePickerPrevTrigger />
+                      <DatePickerViewTrigger />
+                      <DatePickerNextTrigger />
+                    </DatePickerControls>
+                    <DatePickerCalendar />
+                    <DatePickerTodayTrigger />
+                  </DatePickerContent>
+                </DatePickerPositioner>
+              </Portal>
             </DatePickerRoot>
             {value && (
               <div data-testid="selected-value">{value.toISOString()}</div>
@@ -451,17 +459,19 @@ const controlledStateTests: MultiComponentTestCase[] = [
               <DatePickerInput />
               <DatePickerClearTrigger />
               <DatePickerTrigger />
-              <DatePickerPositioner>
-                <DatePickerContent>
-                  <DatePickerControls>
-                    <DatePickerPrevTrigger />
-                    <DatePickerViewTrigger />
-                    <DatePickerNextTrigger />
-                  </DatePickerControls>
-                  <DatePickerCalendar />
-                  <DatePickerTodayTrigger />
-                </DatePickerContent>
-              </DatePickerPositioner>
+              <Portal>
+                <DatePickerPositioner>
+                  <DatePickerContent>
+                    <DatePickerControls>
+                      <DatePickerPrevTrigger />
+                      <DatePickerViewTrigger />
+                      <DatePickerNextTrigger />
+                    </DatePickerControls>
+                    <DatePickerCalendar />
+                    <DatePickerTodayTrigger />
+                  </DatePickerContent>
+                </DatePickerPositioner>
+              </Portal>
             </DatePickerRoot>
             {value && <div data-testid="has-value">Has value</div>}
           </div>
@@ -512,17 +522,19 @@ const controlledStateTests: MultiComponentTestCase[] = [
               <DatePickerLabel>{demoLabel}</DatePickerLabel>
               <DatePickerInput />
               <DatePickerTrigger />
-              <DatePickerPositioner>
-                <DatePickerContent>
-                  <DatePickerControls>
-                    <DatePickerPrevTrigger />
-                    <DatePickerViewTrigger />
-                    <DatePickerNextTrigger />
-                  </DatePickerControls>
-                  <DatePickerCalendar />
-                  <DatePickerTodayTrigger />
-                </DatePickerContent>
-              </DatePickerPositioner>
+              <Portal>
+                <DatePickerPositioner>
+                  <DatePickerContent>
+                    <DatePickerControls>
+                      <DatePickerPrevTrigger />
+                      <DatePickerViewTrigger />
+                      <DatePickerNextTrigger />
+                    </DatePickerControls>
+                    <DatePickerCalendar />
+                    <DatePickerTodayTrigger />
+                  </DatePickerContent>
+                </DatePickerPositioner>
+              </Portal>
             </DatePickerRoot>
             <button onClick={() => setValue(new Date("2024-12-25"))}>
               Update Date
@@ -571,17 +583,19 @@ const controlledStateTests: MultiComponentTestCase[] = [
               <DatePickerLabel>{demoLabel}</DatePickerLabel>
               <DatePickerInput />
               <DatePickerTrigger />
-              <DatePickerPositioner>
-                <DatePickerContent>
-                  <DatePickerControls>
-                    <DatePickerPrevTrigger />
-                    <DatePickerViewTrigger />
-                    <DatePickerNextTrigger />
-                  </DatePickerControls>
-                  <DatePickerCalendar />
-                  <DatePickerTodayTrigger />
-                </DatePickerContent>
-              </DatePickerPositioner>
+              <Portal>
+                <DatePickerPositioner>
+                  <DatePickerContent>
+                    <DatePickerControls>
+                      <DatePickerPrevTrigger />
+                      <DatePickerViewTrigger />
+                      <DatePickerNextTrigger />
+                    </DatePickerControls>
+                    <DatePickerCalendar />
+                    <DatePickerTodayTrigger />
+                  </DatePickerContent>
+                </DatePickerPositioner>
+              </Portal>
             </DatePickerRoot>
             <div data-testid="open-state">
               Calendar: {open ? "open" : "closed"}
