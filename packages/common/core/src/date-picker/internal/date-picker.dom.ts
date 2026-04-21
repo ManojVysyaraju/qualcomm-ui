@@ -4,33 +4,39 @@
 // Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 // SPDX-License-Identifier: BSD-3-Clause-Clear
 
-import type {ScopeDomElements} from "@qualcomm-ui/utils/machine"
+import type {ScopeDomElements, ScopeDomIds} from "@qualcomm-ui/utils/machine"
 
 import type {
   DatePickerElementIds,
   DatePickerScope,
 } from "../date-picker.types"
 
-export const domIds = {
-  calendar: (scope: DatePickerScope) => scope.ids.get("calendar"),
-  calendarCell: (scope: DatePickerScope, date: string) =>
+export const domIds: ScopeDomIds<
+  Omit<DatePickerElementIds, "calendarCell" | "calendarRow">,
+  DatePickerScope
+> & {
+  calendarCell: (scope: DatePickerScope, date: string) => string
+  calendarRow: (scope: DatePickerScope, rowIndex: number) => string
+} = {
+  calendar: (scope) => scope.ids.get("calendar"),
+  calendarCell: (scope, date) =>
     `${scope.ids.get("root")}-cell-${date}`,
-  calendarRow: (scope: DatePickerScope, rowIndex: number) =>
+  calendarRow: (scope, rowIndex) =>
     `${scope.ids.get("root")}-row-${rowIndex}`,
-  clearTrigger: (scope: DatePickerScope) => scope.ids.get("clearTrigger"),
-  content: (scope: DatePickerScope) => scope.ids.get("content"),
-  controls: (scope: DatePickerScope) => scope.ids.get("controls"),
-  errorText: (scope: DatePickerScope) => scope.ids.get("errorText"),
-  hint: (scope: DatePickerScope) => scope.ids.get("hint"),
-  input: (scope: DatePickerScope) => scope.ids.get("input"),
-  label: (scope: DatePickerScope) => scope.ids.get("label"),
-  nextTrigger: (scope: DatePickerScope) => scope.ids.get("nextTrigger"),
-  positioner: (scope: DatePickerScope) => scope.ids.get("positioner"),
-  prevTrigger: (scope: DatePickerScope) => scope.ids.get("prevTrigger"),
-  root: (scope: DatePickerScope) => scope.ids.get("root"),
-  todayTrigger: (scope: DatePickerScope) => scope.ids.get("todayTrigger"),
-  trigger: (scope: DatePickerScope) => scope.ids.get("trigger"),
-  viewTrigger: (scope: DatePickerScope) => scope.ids.get("viewTrigger"),
+  clearTrigger: (scope) => scope.ids.get("clearTrigger"),
+  content: (scope) => scope.ids.get("content"),
+  controls: (scope) => scope.ids.get("controls"),
+  errorText: (scope) => scope.ids.get("errorText"),
+  hint: (scope) => scope.ids.get("hint"),
+  input: (scope) => scope.ids.get("input"),
+  label: (scope) => scope.ids.get("label"),
+  nextTrigger: (scope) => scope.ids.get("nextTrigger"),
+  positioner: (scope) => scope.ids.get("positioner"),
+  prevTrigger: (scope) => scope.ids.get("prevTrigger"),
+  root: (scope) => scope.ids.get("root"),
+  todayTrigger: (scope) => scope.ids.get("todayTrigger"),
+  trigger: (scope) => scope.ids.get("trigger"),
+  viewTrigger: (scope) => scope.ids.get("viewTrigger"),
 }
 
 export const domEls: ScopeDomElements<
