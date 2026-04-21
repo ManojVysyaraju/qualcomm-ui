@@ -61,8 +61,9 @@ export function getWeekEnd(date: Date, locale = "en-US"): Date {
 function getFirstDayOfWeek(locale: string): number {
   try {
     const localeObj = new Intl.Locale(locale)
-    if ("getWeekInfo" in localeObj && typeof localeObj.getWeekInfo === "function") {
-      const weekInfo = localeObj.getWeekInfo()
+    // getWeekInfo is not yet in all TypeScript definitions
+    if ("getWeekInfo" in localeObj && typeof (localeObj as any).getWeekInfo === "function") {
+      const weekInfo = (localeObj as any).getWeekInfo()
       return weekInfo.firstDay === 7 ? 0 : weekInfo.firstDay
     }
   } catch {
@@ -196,12 +197,12 @@ export function formatDate(
  * Parse a date string
  * @param dateString - The date string to parse
  * @param format - Format string (simplified subset: 'MM/DD/YYYY', 'YYYY-MM-DD')
- * @param locale - Optional locale (not used in current implementation)
+ * @param _locale - Optional locale (not used in current implementation)
  */
 export function parseDate(
   dateString: string,
   format: string,
-  locale?: string,
+  _locale?: string,
 ): Date | null {
   if (!dateString) return null
 
