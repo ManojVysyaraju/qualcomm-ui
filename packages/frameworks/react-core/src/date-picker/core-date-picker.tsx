@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: BSD-3-Clause-Clear
 
 import type {ComponentPropsWithRef, ReactElement} from "react"
+import {useEffect} from "react"
 
 import {
   createDatePickerApi,
@@ -182,6 +183,21 @@ export function CoreDatePickerPositioner({
   const presence = usePresenceContext()
   const controlledId = useControlledId(id)
   const onDestroy = useOnDestroyWhen(presence.unmounted)
+
+  // Trigger positioning calculation when positioner mounts
+  useEffect(() => {
+    if (!presence.unmounted) {
+      console.debug("[Positioner] Mounted, triggering reposition")
+      // Give React time to render the DOM elements
+      const timer = setTimeout(() => {
+        console.debug("[Positioner] Calling reposition()")
+        // Trigger a positioning update by sending a dummy event
+        // This ensures positioning is calculated after DOM is ready
+        context.reposition?.()
+      }, 0)
+      return () => clearTimeout(timer)
+    }
+  }, [presence.unmounted, context])
 
   if (presence.unmounted) {
     return null

@@ -243,6 +243,12 @@ export function createDatePickerApi(
         },
       }
 
+      console.debug("[DatePicker API] getContentBindings called:", {
+        open,
+        hiddenValue: !open,
+        hiddenType: typeof (!open),
+      })
+
       return normalize.element({
         "data-focus-visible": booleanDataAttr(isFocusVisible()),
         "data-part": "content",

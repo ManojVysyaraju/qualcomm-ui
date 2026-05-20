@@ -135,12 +135,17 @@ export const datePickerMachine: MachineConfig<DatePickerSchema> =
         }
         const anchorEl = () => domEls.input(scope)
         const positionerEl = () => domEls.positioner(scope)
+        console.debug("[Machine] reposition action:", {
+          anchorExists: !!anchorEl(),
+          positionerExists: !!positionerEl(),
+        })
         getPlacement(anchorEl, positionerEl, {
           ...prop("positioning"),
           ...event.options,
           defer: true,
           listeners: false,
           onComplete(data) {
+            console.debug("[Machine] Positioning complete:", data.placement)
             context.set("currentPlacement", data.placement)
           },
         })
